@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { submitOnboarding } from '@/app/onboarding/actions'
+import Image from 'next/image'
 
 export default async function ProfilePage() {
   const supabase = await createClient()
@@ -39,7 +40,7 @@ export default async function ProfilePage() {
           <CardHeader className="flex flex-row items-center gap-4 pb-2">
             <div className="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center text-2xl font-bold text-blue-600 overflow-hidden">
                {profile?.avatar_url ? (
-                 <img src={profile.avatar_url} className="w-full h-full object-cover" />
+                 <Image src={profile.avatar_url} alt={profile?.full_name || 'Avatar'} width={64} height={64} className="w-full h-full object-cover" />
                ) : (
                  profile?.full_name?.[0]
                )}

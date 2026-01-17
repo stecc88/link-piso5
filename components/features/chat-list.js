@@ -6,6 +6,7 @@ import { Card } from '@/components/ui/card'
 import { createClient } from '@/utils/supabase/client'
 import { cn } from '@/lib/utils'
 import { useNotificationStore } from '@/stores/notification-store'
+import Image from 'next/image'
 
 export function ChatList({ initialChats, currentUserId }) {
   const [chats, setChats] = useState(initialChats)
@@ -80,7 +81,7 @@ export function ChatList({ initialChats, currentUserId }) {
           )}>
              <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center font-bold text-blue-600 overflow-hidden shrink-0">
                 {chat.partner_avatar ? (
-                  <img src={chat.partner_avatar} className="w-full h-full object-cover" />
+                  <Image src={chat.partner_avatar} alt={chat.partner_name || 'Avatar'} width={48} height={48} className="w-full h-full object-cover" />
                 ) : (
                   chat.partner_name?.[0]
                 )}

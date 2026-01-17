@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { X, Heart, MapPin, Euro } from 'lucide-react'
 import { registerInteraction } from '@/app/actions'
 import { Modal } from '@/components/ui/modal'
+import Image from 'next/image'
 
 export function DiscoveryStack({ initialCandidates }) {
   const [candidates, setCandidates] = useState(initialCandidates)
@@ -52,10 +53,12 @@ export function DiscoveryStack({ initialCandidates }) {
           <div className="flex-1 bg-gray-100 relative">
              {/* Avatar Placeholder or Image */}
              {currentProfile.profiles?.avatar_url ? (
-               <img 
+               <Image 
                  src={currentProfile.profiles.avatar_url} 
                  alt={currentProfile.profiles.full_name}
-                 className="w-full h-full object-cover"
+                 fill
+                 sizes="(max-width: 640px) 100vw, 640px"
+                 className="object-cover"
                />
              ) : (
                <div className="w-full h-full flex items-center justify-center bg-blue-100 text-blue-400">

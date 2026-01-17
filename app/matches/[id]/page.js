@@ -4,6 +4,7 @@ import { ChatInterface } from '@/components/features/chat-interface'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
+import Image from 'next/image'
 
 export default async function ChatPage({ params }) {
   const { id: chatIdOrUserId } = await params
@@ -70,7 +71,7 @@ export default async function ChatPage({ params }) {
         </Link>
         <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mr-3 font-bold text-blue-600 overflow-hidden">
            {contact.avatar_url ? (
-             <img src={contact.avatar_url} className="w-full h-full object-cover" />
+             <Image src={contact.avatar_url} alt={contact.full_name || 'Avatar'} width={40} height={40} className="w-full h-full object-cover" />
            ) : (
              contact.full_name?.[0]
            )}

@@ -2,6 +2,7 @@ import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
 import { getCandidates } from '@/app/actions'
 import { DiscoveryStack } from '@/components/features/discovery-stack'
+ 
 
 export default async function ProtectedPage() {
   const supabase = await createClient()
@@ -15,13 +16,14 @@ export default async function ProtectedPage() {
   }
 
   // Check Onboarding Status
+  const isDemo = process.env.DEMO_EMAIL && user.email === process.env.DEMO_EMAIL
   const { data: onboarding } = await supabase
     .from('onboarding_data')
     .select('id')
     .eq('user_id', user.id)
     .single()
 
-  if (!onboarding) {
+  if (!onboarding && !isDemo) {
     return redirect('/onboarding')
   }
 
@@ -54,6 +56,12 @@ export default async function ProtectedPage() {
 
       <div className="animate-in flex-1 flex flex-col max-w-md w-full px-4 pt-6 pb-24">
         <main className="flex-1 flex flex-col items-center w-full">
+           <div className="w-full max-w-md text-center space-y-3 mb-6">
+             <h1 className="text-3xl font-extrabold">Encuentra tu compañero de piso ideal</h1>
+             <p className="text-gray-600">
+               Explora perfiles, haz match y conversa en tiempo real.
+             </p>
+           </div>
            <DiscoveryStack initialCandidates={candidates} />
         </main>
       </div>
